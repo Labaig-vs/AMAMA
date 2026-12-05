@@ -1,14 +1,15 @@
 /* Variables neutras para desarrollar la identidad visual de AMAMA después. */
 :root {
   --color-fondo: #ffffff;
-  --color-superficie: #f2f2f2;
-  --color-texto: #171717;
-  --color-texto-suave: #5c5c5c;
-  --color-borde: #c9c9c9;
+  --color-superficie: #ffffff;
+  --color-texto: #000000;
+  --color-texto-suave: #181818;
+  --color-borde: #ffffff;
   --color-foco: #005fcc;
 
-  --font-base: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-titulo: var(--font-base);
+  --font-base: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-titulo: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-weight-bold: 700;
 
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
@@ -19,4 +20,14 @@
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
   --radius-lg: 1rem;
+}
+
+:root[data-theme='night'] {
+  --color-fondo: #000000;
+  --color-superficie: #000000;
+  --color-texto: #ffffff;
+  --color-texto-suave: #ffffff;
+  --color-borde: #ffffff;
+  --color-foco: #ffffff;
+  --font-weight-bold: 700;
 }

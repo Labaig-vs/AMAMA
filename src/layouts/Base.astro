@@ -19,17 +19,33 @@ const { title, description = 'AMAMA, proyecto de branding experiencial de cenas 
     <meta name="theme-color" content="#ffffff" />
     <title>{title} · AMAMA</title>
     <ClientRouter />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
   </head>
   <body>
     <header>
       <nav aria-label="Navegación principal">
-        <a class="logo" href="/" aria-label="AMAMA, inicio">AMAMA</a>
-        <ul>
+        <a class="logo" href="/" aria-label="AMAMA, inicio"><span class="logo-placeholder" aria-hidden="true">LOGO</span></a>
+        <ul class="desktop-menu">
           <li><a href="/cena">Cena</a></li>
           <li><a href="/archivo">Archivo</a></li>
           <li><a href="/sobremesa">Sobremesa</a></li>
           <li><a href="/estudio">Estudio</a></li>
         </ul>
+        <details class="menu">
+          <summary aria-label="Abrir menú"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></summary>
+          <ul>
+            <li><a href="/cena">Cena</a></li>
+            <li><a href="/archivo">Archivo</a></li>
+            <li><a href="/sobremesa">Sobremesa</a></li>
+            <li><a href="/estudio">Estudio</a></li>
+          </ul>
+        </details>
+        <button class="theme-toggle" type="button" aria-label="Cambiar a versión nocturna" title="Versión nocturna">
+          <span aria-hidden="true">◐</span>
+          <span class="theme-toggle-text">Noche</span>
+        </button>
       </nav>
     </header>
 
@@ -38,19 +54,122 @@ const { title, description = 'AMAMA, proyecto de branding experiencial de cenas 
     </main>
 
     <footer>
-      <p>AMAMA · Proyecto académico</p>
+      <p></p>
     </footer>
   </body>
 </html>
 
 <style>
-  header, footer { width: min(100% - 2rem, 70rem); margin-inline: auto; }
-  header { padding-block: var(--space-md); }
-  nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); }
-  nav ul { display: flex; flex-wrap: wrap; gap: var(--space-md); margin: 0; padding: 0; list-style: none; }
-  nav a { text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-  .logo { font-weight: 700; text-decoration: none; }
-  main { min-height: 60vh; padding-block: var(--space-lg); }
-  footer { padding-block: var(--space-lg); border-top: 1px solid var(--color-borde); }
-  @media (max-width: 34rem) { nav { align-items: flex-start; } nav ul { width: 100%; } }
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    width: min(100% - 2rem, 90rem);
+    margin-inline: auto;
+    padding-block: var(--space-md);
+    background: transparent;
+    color: var(--color-texto);
+  }
+  footer { width: min(100% - 2rem, 90rem); margin-inline: auto; }
+  nav { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: var(--space-lg); }
+  .desktop-menu { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(1.5rem, 3vw, 3rem); margin: 0 0 0 auto; padding: 0; list-style: none; }
+  .menu { display: none; margin-left: auto; }
+  .menu summary { display: none; }
+  .menu > ul { display: flex; flex-wrap: wrap; gap: clamp(1.5rem, 3vw, 3rem); margin: 0; padding: 0; list-style: none; }
+  nav a { text-decoration-thickness: 1px; text-underline-offset: 0.2em; font-weight: var(--font-weight-bold); }
+  .logo { display: inline-flex; text-decoration: none; }
+  .logo-placeholder {
+    display: grid;
+    place-items: center;
+    width: 8rem;
+    height: 2.75rem;
+    border: 1px dashed var(--color-borde);
+    border-radius: var(--radius-sm);
+    color: var(--color-texto);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+  }
+  .menu-icon { display: grid; gap: 5px; width: 1.5rem; }
+  .menu-icon span { display: block; height: 2px; width: 100%; background: currentColor; }
+  main { min-height: 60vh; padding-block: calc(var(--space-lg) + 4.75rem) var(--space-lg); }
+  footer { }
+  .theme-toggle {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 200;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 999px;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--font-base);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+  }
+  @media (max-width: 34rem) {
+    .desktop-menu { display: none; }
+    .menu { display: block; margin-left: auto; }
+    nav { position: relative; align-items: center; }
+    .logo-placeholder { width: 6.5rem; }
+    .menu summary {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    .menu summary::-webkit-details-marker { display: none; }
+    .menu > ul {
+      display: none;
+      position: absolute;
+      z-index: 10;
+      top: calc(100% + var(--space-sm));
+      right: 0;
+      width: min(16rem, calc(100vw - 2rem));
+      padding: var(--space-md);
+      border: 1px solid var(--color-borde);
+      border-radius: var(--radius-md);
+      background: var(--color-fondo);
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .menu[open] > ul { display: flex; }
+  }
 </style>
+
+<script>
+  const themeToggle = document.querySelector('.theme-toggle') as HTMLButtonElement | null;
+  const themeText = themeToggle?.querySelector('.theme-toggle-text');
+  const root = document.documentElement;
+
+  const updateThemeButton = () => {
+    const isNight = root.dataset.theme === 'night';
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-label', isNight ? 'Cambiar a versión diurna' : 'Cambiar a versión nocturna');
+      themeToggle.setAttribute('title', isNight ? 'Versión diurna' : 'Versión nocturna');
+    }
+    if (themeText) themeText.textContent = isNight ? 'Día' : 'Noche';
+  };
+
+  const savedTheme = localStorage.getItem('amama-theme');
+  if (savedTheme === 'night') root.dataset.theme = 'night';
+  updateThemeButton();
+
+  themeToggle?.addEventListener('click', () => {
+    const isNight = root.dataset.theme === 'night';
+    root.dataset.theme = isNight ? 'day' : 'night';
+    localStorage.setItem('amama-theme', isNight ? 'day' : 'night');
+    updateThemeButton();
+  });
+</script>
