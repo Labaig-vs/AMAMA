@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { cloudinaryUrl } from '../../lib/cloudinary';
+
+const cenas = (await getCollection('cenas')).sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf());
+const fecha = (value: Date) => new Intl.DateTimeFormat('es-ES', { year: 'numeric', month: 'long', day: 'numeric' }).format(value);
+---
+
+<Base title="Archivo">
+  <h1>Archivo de cenas</h1>
+  <p>Todas las cenas y sus piezas gráficas.</p>
+
+  <section class="masonry" aria-label="Listado de cenas">
+    {cenas.map((cena) => (
+      <article>
+        <a href={`/archivo/${cena.id}`}>
+          <img
+            src={cloudinaryUrl(cena.data.portada, { width: 900 })}
+            alt={`Portada de ${cena.data.titulo ?? `la cena ${cena.data.numero}`}`}
+            loading="lazy"
+          />
+          <h2>Cena {cena.data.numero}</h2>
+          <time datetime={cena.data.fecha.toISOString().slice(0, 10)}>{fecha(cena.data.fecha)}</time>
+        </a>
+      </article>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .masonry { columns: 1; column-gap: var(--space-md); }
+  article { break-inside: avoid; margin-bottom: var(--space-md); }
+  article a { display: block; text-decoration: none; }
+  article img { width: 100%; margin-bottom: var(--space-sm); }
+  article h2 { margin: 0; }
+  time { color: var(--color-texto-suave); }
+  @media (min-width: 40rem) { .masonry { columns: 2; } }
+  @media (min-width: 64rem) { .masonry { columns: 3; } }
+</style>

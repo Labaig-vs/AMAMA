@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Reserva">
+  <h1>Reserva una cena</h1>
+  <p>Prototipo visual. El formulario no envía ni guarda datos.</p>
+
+  <form id="reserva-prototipo">
+    <label>
+      Nombre
+      <input name="nombre" type="text" autocomplete="name" required />
+    </label>
+    <label>
+      Email
+      <input name="email" type="email" autocomplete="email" required />
+    </label>
+    <label>
+      Número de plazas
+      <input name="plazas" type="number" min="1" max="12" value="2" required />
+    </label>
+    <label>
+      Alergias o comentarios
+      <textarea name="comentarios" rows="5"></textarea>
+    </label>
+    <button type="submit">Solicitar reserva</button>
+  </form>
+
+  <p id="confirmacion" role="status" hidden>
+    Solicitud registrada solo en este prototipo. No se han enviado datos.
+  </p>
+
+  <!-- FUTURO: conectar aquí un servicio real (API, formulario gestionado o envío a base de datos). -->
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#reserva-prototipo');
+  const confirmation = document.querySelector<HTMLParagraphElement>('#confirmacion');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (confirmation) confirmation.hidden = false;
+  });
+</script>
+
+<style>
+  form { display: grid; gap: var(--space-md); max-width: 32rem; }
+  label { display: grid; gap: var(--space-xs); }
+  input, textarea { width: 100%; border: 1px solid var(--color-borde); border-radius: var(--radius-sm); padding: var(--space-sm); }
+  button { justify-self: start; border: 1px solid var(--color-borde); border-radius: var(--radius-sm); padding: var(--space-sm) var(--space-md); background: var(--color-superficie); cursor: pointer; }
+</style>

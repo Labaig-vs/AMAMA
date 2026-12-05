@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { cloudinaryUrl } from '../../lib/cloudinary';
+
+export async function getStaticPaths() {
+  const cenas = await getCollection('cenas');
+  return cenas.map((cena) => ({ params: { slug: cena.id }, props: { cena } }));
+}
+
+const { cena } = Astro.props;
+const { Content } = await render(cena);
+const menu = Array.isArray(cena.data.menu) ? cena.data.menu : [cena.data.menu];
+const fecha = new Intl.DateTimeFormat('es-ES', { year: 'numeric', month: 'long', day: 'numeric' }).format(cena.data.fecha);
+---
+
+<Base title={`Cena ${cena.data.numero}`}>
+  <article>
+    <header>
+      <p>Cena {cena.data.numero}</p>
+      <h1>{cena.data.titulo ?? `Cena ${cena.data.numero}`}</h1>
+      <time datetime={cena.data.fecha.toISOString().slice(0, 10)}>{fecha}</time>
+    </header>
+
+    <img
+      src={cloudinaryUrl(cena.data.portada, { width: 1400 })}
+      alt={`Portada de ${cena.data.titulo ?? `la cena ${cena.data.numero}`}`}
+    />
+
+    <dl>
+      <dt>Localización</dt>
+      <dd>{cena.data.localizacion}</dd>
+      <dt>Menú</dt>
+      <dd>
+        <ul>{menu.map((plato) => <li>{plato}</li>)}</ul>
+      </dd>
+    </dl>
+
+    <section>
+      <h2>Piezas gráficas</h2>
+      <div class="piezas">
+        {cena.data.piezas.map((pieza) => (
+          <figure>
+            <img
+              src={cloudinaryUrl(pieza.imagen, { width: 900 })}
+              alt={pieza.titulo ?? `Pieza gráfica ${pieza.tipo}`}
+              loading="lazy"
+            />
+            <figcaption>
+              <h3>{pieza.titulo ?? pieza.tipo}</h3>
+              <p>Tipo: {pieza.tipo}</p>
+              {pieza.soporte && <p>Soporte: {pieza.soporte}</p>}
+              {pieza.tecnica && <p>Técnica: {pieza.tecnica}</p>}
+              {pieza.polo && <p>Polo: {pieza.polo}</p>}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <Content />
+  </article>
+</Base>
+
+<style>
+  article > img { width: 100%; margin-block: var(--space-lg); }
+  dl { display: grid; gap: var(--space-sm); }
+  dt { font-weight: 700; }
+  dd { margin: 0; }
+  .piezas { display: grid; gap: var(--space-lg); }
+  figure { margin: 0; }
+  figure img { width: 100%; }
+  @media (min-width: 40rem) { .piezas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

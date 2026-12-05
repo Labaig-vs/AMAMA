@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Imagen de prueba</title>
+  <desc id="desc">Marcador neutro para desarrollo</desc>
+  <rect width="800" height="600" fill="#e8e8e8"/>
+  <rect x="200" y="150" width="400" height="300" fill="#d3d3d3" stroke="#777" stroke-width="4"/>
+  <text x="400" y="305" text-anchor="middle" fill="#555" font-family="Arial, sans-serif" font-size="32">Imagen de prueba</text>
+</svg>

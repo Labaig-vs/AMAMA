@@ -1,16 +1,18 @@
 ---
+import Base from '../layouts/Base.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base title="Inicio">
+  <h1>AMAMA</h1>
+  <p>Branding experiencial alrededor de cenas privadas y piezas gráficas diseñadas para cada una.</p>
+
+  <nav aria-label="Acceso principal" class="inicio">
+    <a href="/cena">Reservar una cena</a>
+    <a href="/archivo">Explorar el archivo</a>
+  </nav>
+</Base>
+
+<style>
+  .inicio { display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-lg); }
+  .inicio a { border: 1px solid var(--color-borde); border-radius: var(--radius-sm); padding: var(--space-sm) var(--space-md); text-decoration: none; }
+</style>

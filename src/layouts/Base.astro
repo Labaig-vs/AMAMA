@@ -1,0 +1,56 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'AMAMA, proyecto de branding experiencial de cenas privadas.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{title} · AMAMA</title>
+    <ClientRouter />
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Navegación principal">
+        <a class="logo" href="/" aria-label="AMAMA, inicio">AMAMA</a>
+        <ul>
+          <li><a href="/cena">Cena</a></li>
+          <li><a href="/archivo">Archivo</a></li>
+          <li><a href="/sobremesa">Sobremesa</a></li>
+          <li><a href="/estudio">Estudio</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <p>AMAMA · Proyecto académico</p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  header, footer { width: min(100% - 2rem, 70rem); margin-inline: auto; }
+  header { padding-block: var(--space-md); }
+  nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); }
+  nav ul { display: flex; flex-wrap: wrap; gap: var(--space-md); margin: 0; padding: 0; list-style: none; }
+  nav a { text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .logo { font-weight: 700; text-decoration: none; }
+  main { min-height: 60vh; padding-block: var(--space-lg); }
+  footer { padding-block: var(--space-lg); border-top: 1px solid var(--color-borde); }
+  @media (max-width: 34rem) { nav { align-items: flex-start; } nav ul { width: 100%; } }
+</style>

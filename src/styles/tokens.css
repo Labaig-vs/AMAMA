@@ -1,0 +1,22 @@
+/* Variables neutras para desarrollar la identidad visual de AMAMA después. */
+:root {
+  --color-fondo: #ffffff;
+  --color-superficie: #f2f2f2;
+  --color-texto: #171717;
+  --color-texto-suave: #5c5c5c;
+  --color-borde: #c9c9c9;
+  --color-foco: #005fcc;
+
+  --font-base: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-titulo: var(--font-base);
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+}
