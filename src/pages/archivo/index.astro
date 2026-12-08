@@ -1,10 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { cloudinaryUrl } from '../../lib/cloudinary';
 
 const cenas = (await getCollection('cenas')).sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf());
-const fecha = (value: Date) => new Intl.DateTimeFormat('es-ES', { year: 'numeric', month: 'long', day: 'numeric' }).format(value);
+const fechaPie = (value: Date) => {
+  const [year, month, day] = value.toISOString().slice(0, 10).split('-');
+  return `${day}.${month}.${year.slice(-2)}`;
+};
 
 const placeholders = Array.from({ length: 12 }, (_, index) => ({ id: index + 1 }));
 ---
@@ -19,17 +21,24 @@ const placeholders = Array.from({ length: 12 }, (_, index) => ({ id: index + 1 }
       <article>
         <a href={`/archivo/${cena.id}`}>
           <img
-            src={cloudinaryUrl(cena.data.portada, { width: 900 })}
-            alt={`Portada de ${cena.data.titulo ?? `la cena ${cena.data.numero}`}`}
+            class="card-image"
+            src="/images/mantel_placeholder.png"
+            alt={`Mantel de ejemplo para ${cena.data.titulo ?? `la cena ${cena.data.numero}`}`}
             loading="lazy"
           />
-          <time datetime={cena.data.fecha.toISOString().slice(0, 10)}>{fecha(cena.data.fecha)}</time>
+          <p class="card-caption">CENA {cena.data.numero} / {fechaPie(cena.data.fecha)}</p>
         </a>
       </article>
     ))}
     {placeholders.map((placeholder) => (
       <article class="placeholder-piece">
-        <div class="placeholder-image">Pieza {placeholder.id}</div>
+        <img
+          class="card-image"
+          src="/images/mantel_placeholder.png"
+          alt={`Pieza ${placeholder.id}: mantel de ejemplo`}
+          loading="lazy"
+        />
+        <p class="card-caption">CENA {cenas.length + placeholder.id} / DD.MM.YY</p>
       </article>
     ))}
   </section>
@@ -64,19 +73,21 @@ const placeholders = Array.from({ length: 12 }, (_, index) => ({ id: index + 1 }
   }
   article { min-width: 0; margin: 0; }
   article a { display: block; text-decoration: none; }
-  article img,
-  .placeholder-image { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
-  article img { margin-bottom: 0; }
-  .placeholder-image {
-    display: grid;
-    place-items: center;
+  .card-image {
     width: 100%;
-    border: 1px dashed var(--color-borde);
-    background: var(--color-superficie);
-    color: var(--color-texto-suave);
-    font-size: 0.75rem;
+    aspect-ratio: 1 / 1;
+    padding: var(--space-sm);
+    border: 1px solid color-mix(in srgb, var(--color-texto) 18%, var(--color-fondo));
+    background: var(--color-fondo);
+    object-fit: contain;
   }
-  time { color: var(--color-texto-suave); }
+  .card-caption {
+    min-height: 2.5rem;
+    margin: 0.5rem 0 0;
+    font-size: 1rem;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.25;
+  }
   @media (min-width: 40rem) { .masonry { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 64rem) { .masonry { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (min-width: 34.001rem) {

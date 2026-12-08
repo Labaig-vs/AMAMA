@@ -17,6 +17,7 @@ const { title, description = 'AMAMA, proyecto de branding experiencial de cenas 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <title>{title} · AMAMA</title>
     <ClientRouter />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,7 +27,7 @@ const { title, description = 'AMAMA, proyecto de branding experiencial de cenas 
   <body>
     <header>
       <nav aria-label="Navegación principal">
-        <a class="logo" href="/" aria-label="AMAMA, inicio"><span class="logo-placeholder" aria-hidden="true">LOGO</span></a>
+        <a class="logo" href="/" aria-label="AMAMA, inicio"><img class="logo-placeholder" src="/images/logo_tinta.png" alt="AMAMA" /></a>
         <ul class="desktop-menu">
           <li><a href="/cena">Cena</a></li>
           <li><a href="/archivo">Archivo</a></li>
@@ -34,7 +35,10 @@ const { title, description = 'AMAMA, proyecto de branding experiencial de cenas 
           <li><a href="/estudio">Estudio</a></li>
         </ul>
         <details class="menu">
-          <summary aria-label="Abrir menú"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></summary>
+          <summary aria-label="Abrir menú" aria-expanded="false"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></summary>
+          <a class="menu-logo" href="/" aria-label="AMAMA, inicio">
+            <img src="/images/logo_tinta.png" alt="AMAMA" />
+          </a>
           <ul>
             <li><a href="/cena">Cena</a></li>
             <li><a href="/archivo">Archivo</a></li>
@@ -66,35 +70,31 @@ const { title, description = 'AMAMA, proyecto de branding experiencial de cenas 
     left: 0;
     right: 0;
     z-index: 100;
-    width: min(100% - 2rem, 90rem);
+    width: calc(100% - 4rem);
     margin-inline: auto;
-    padding-block: var(--space-md);
+    padding-block: var(--space-sm);
     background: transparent;
     color: var(--color-texto);
   }
   footer { width: min(100% - 2rem, 90rem); margin-inline: auto; }
   nav { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: var(--space-lg); }
-  .desktop-menu { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(1.5rem, 3vw, 3rem); margin: 0 0 0 auto; padding: 0; list-style: none; }
-  .menu { display: none; margin-left: auto; }
+  .desktop-menu { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: clamp(1.5rem, 3vw, 3rem); margin: 0; padding: 0; list-style: none; }
+  .menu { display: none; margin: 0; }
   .menu summary { display: none; }
   .menu > ul { display: flex; flex-wrap: wrap; gap: clamp(1.5rem, 3vw, 3rem); margin: 0; padding: 0; list-style: none; }
   nav a { text-decoration-thickness: 1px; text-underline-offset: 0.2em; font-weight: var(--font-weight-bold); }
-  .logo { display: inline-flex; text-decoration: none; }
+  .logo { display: inline-flex; flex: 0 0 auto; text-decoration: none; }
   .logo-placeholder {
-    display: grid;
-    place-items: center;
-    width: 8rem;
-    height: 2.75rem;
-    border: 1px dashed var(--color-borde);
-    border-radius: var(--radius-sm);
-    color: var(--color-texto);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
+    width: 12rem;
+    height: 3.5rem;
+    object-fit: contain;
+    object-position: left center;
   }
+  :global(:root[data-theme='night']) .logo-placeholder { filter: invert(1); }
+  .menu-logo { display: none; }
   .menu-icon { display: grid; gap: 5px; width: 1.5rem; }
   .menu-icon span { display: block; height: 2px; width: 100%; background: currentColor; }
-  main { min-height: 60vh; padding-block: calc(var(--space-lg) + 4.75rem) var(--space-lg); }
+  main { min-height: 60vh; padding-block: calc(var(--space-md) + 3rem) var(--space-md); }
   footer { }
   .theme-toggle {
     position: fixed;
@@ -116,10 +116,11 @@ const { title, description = 'AMAMA, proyecto de branding experiencial de cenas 
     cursor: pointer;
   }
   @media (max-width: 34rem) {
+    :global(body:has(.menu[open])) { overflow: hidden; }
     .desktop-menu { display: none; }
-    .menu { display: block; margin-left: auto; }
+    .menu { display: block; }
     nav { position: relative; align-items: center; }
-    .logo-placeholder { width: 6.5rem; }
+    .logo-placeholder { width: 8.75rem; height: 3rem; }
     .menu summary {
       display: grid;
       place-items: center;
@@ -129,29 +130,126 @@ const { title, description = 'AMAMA, proyecto de branding experiencial de cenas 
       list-style: none;
     }
     .menu summary::-webkit-details-marker { display: none; }
-    .menu > ul {
-      display: none;
-      position: absolute;
-      z-index: 10;
-      top: calc(100% + var(--space-sm));
-      right: 0;
-      width: min(16rem, calc(100vw - 2rem));
-      padding: var(--space-md);
-      border: 1px solid var(--color-borde);
-      border-radius: var(--radius-md);
-      background: var(--color-fondo);
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-md);
+    .menu[open] {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: block;
+      margin: 0;
+      overflow: hidden;
+      background: transparent;
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      animation: mobile-menu-open 220ms ease-out both;
     }
-    .menu[open] > ul { display: flex; }
+    .menu[open].closing { animation: mobile-menu-close 220ms ease-in both; }
+    .menu[open] summary {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      z-index: 2;
+      border: 0;
+      background: transparent;
+      color: var(--color-texto);
+    }
+    .menu[open] .menu-icon span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu[open] .menu-icon span:nth-child(2) { opacity: 0; }
+    .menu[open] .menu-icon span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .menu-logo {
+      position: absolute;
+      inset-block: 0;
+      left: 0;
+      display: block;
+      width: 50%;
+      z-index: 0;
+    }
+    .menu-logo img {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100dvh;
+      max-width: none;
+      height: auto;
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+    :global(:root[data-theme='night']) .menu-logo img { filter: invert(1); }
+    .menu > ul {
+      display: flex;
+      position: absolute;
+      inset-block: 0;
+      right: 0;
+      width: 50%;
+      z-index: 1;
+      margin: 0;
+      padding: 5rem clamp(1.5rem, 7vw, 2.5rem) 2rem 0.75rem;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: clamp(0.75rem, 2.5vh, 1.25rem);
+      list-style: none;
+      text-align: right;
+    }
+    .menu > ul li { width: 100%; text-align: right; }
+    .menu > ul a {
+      display: block;
+      font-size: clamp(1.1rem, 6vw, 2rem);
+      line-height: 1.1;
+      text-decoration: underline;
+      text-transform: uppercase;
+    }
+    @keyframes mobile-menu-open {
+      from { opacity: 0; transform: translateY(0.35rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes mobile-menu-close {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(0.35rem); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .menu[open],
+      .menu[open].closing { animation: none; }
+    }
   }
 </style>
 
 <script>
   const themeToggle = document.querySelector('.theme-toggle') as HTMLButtonElement | null;
   const themeText = themeToggle?.querySelector('.theme-toggle-text');
+  const mobileMenu = document.querySelector('.menu') as HTMLDetailsElement | null;
+  const menuSummary = mobileMenu?.querySelector('summary') ?? null;
   const root = document.documentElement;
+  let menuCloseTimer: number | undefined;
+
+  menuSummary?.addEventListener('click', (event) => {
+    event.preventDefault();
+    if (!mobileMenu) return;
+
+    if (menuCloseTimer !== undefined) {
+      window.clearTimeout(menuCloseTimer);
+      menuCloseTimer = undefined;
+      mobileMenu.classList.remove('closing');
+      menuSummary.setAttribute('aria-label', 'Cerrar menú');
+      menuSummary.setAttribute('aria-expanded', 'true');
+      return;
+    }
+
+    if (mobileMenu.open) {
+      mobileMenu.classList.add('closing');
+      menuSummary.setAttribute('aria-label', 'Abrir menú');
+      menuSummary.setAttribute('aria-expanded', 'false');
+      const closeDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220;
+      menuCloseTimer = window.setTimeout(() => {
+        mobileMenu.open = false;
+        mobileMenu.classList.remove('closing');
+        menuCloseTimer = undefined;
+      }, closeDelay);
+      return;
+    }
+
+    mobileMenu.open = true;
+    menuSummary.setAttribute('aria-label', 'Cerrar menú');
+    menuSummary.setAttribute('aria-expanded', 'true');
+  });
 
   const updateThemeButton = () => {
     const isNight = root.dataset.theme === 'night';

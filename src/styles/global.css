@@ -1,7 +1,7 @@
 @import './tokens.css';
 
 *, *::before, *::after { box-sizing: border-box; }
-html { font-family: var(--font-base); color: var(--color-texto); background: var(--color-fondo); }
+html { font-size: 90%; font-family: var(--font-base); color: var(--color-texto); background: var(--color-fondo); }
 body { margin: 0; min-width: 320px; line-height: 1.5; font-family: var(--font-base); }
 img, picture, svg { display: block; max-width: 100%; }
 a { color: inherit; }

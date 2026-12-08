@@ -3,16 +3,32 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base title="Inicio">
-  <h1>AMAMA</h1>
-  <p>Branding experiencial alrededor de cenas privadas y piezas gráficas diseñadas para cada una.</p>
+  <section class="landing" aria-labelledby="landing-title">
+    <h1 id="landing-title"><img class="landing-logo" src="/images/logo_tinta.png" alt="AMAMA" /></h1>
+    <p>Branding experiencial alrededor de cenas privadas y piezas gráficas diseñadas para cada una.</p>
 
-  <nav aria-label="Acceso principal" class="inicio">
-    <a href="/cena">Reservar una cena</a>
-    <a href="/archivo">Explorar el archivo</a>
-  </nav>
+    <nav aria-label="Acceso principal" class="inicio">
+      <a href="/cena">Reservar una cena</a>
+      <a href="/archivo">Explorar el archivo</a>
+    </nav>
+  </section>
 </Base>
 
 <style>
-  .inicio { display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-lg); }
+  .landing {
+    display: flex;
+    min-height: calc(100vh - 8.75rem);
+    min-height: calc(100svh - 8.75rem);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    text-align: center;
+  }
+  .landing h1 { margin: 0; }
+  .landing-logo { width: min(100%, 44rem); max-height: 55svh; object-fit: contain; }
+  :global(:root[data-theme='night']) .landing-logo { filter: invert(1); }
+  .landing p { max-width: 38rem; margin: 0; }
+  .inicio { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-md); margin-top: var(--space-sm); }
   .inicio a { border: 1px solid var(--color-borde); border-radius: var(--radius-sm); padding: var(--space-sm) var(--space-md); text-decoration: none; }
 </style>
