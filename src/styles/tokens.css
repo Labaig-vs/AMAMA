@@ -21,13 +21,3 @@
   --radius-md: 0.5rem;
   --radius-lg: 1rem;
 }
-
-:root[data-theme='night'] {
-  --color-fondo: #000000;
-  --color-superficie: #000000;
-  --color-texto: #ffffff;
-  --color-texto-suave: #ffffff;
-  --color-borde: #ffffff;
-  --color-foco: #ffffff;
-  --font-weight-bold: 700;
-}

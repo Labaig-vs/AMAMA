@@ -3,32 +3,38 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base title="Inicio">
-  <section class="landing" aria-labelledby="landing-title">
-    <h1 id="landing-title"><img class="landing-logo" src="/images/logo_tinta.png" alt="AMAMA" /></h1>
-    <p>Branding experiencial alrededor de cenas privadas y piezas gráficas diseñadas para cada una.</p>
-
-    <nav aria-label="Acceso principal" class="inicio">
-      <a href="/cena">Reservar una cena</a>
-      <a href="/archivo">Explorar el archivo</a>
-    </nav>
-  </section>
+  <section class="landing" aria-label="AMAMA"></section>
 </Base>
 
 <style>
-  .landing {
-    display: flex;
-    min-height: calc(100vh - 8.75rem);
-    min-height: calc(100svh - 8.75rem);
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-md);
-    text-align: center;
+  :global(main:has(.landing)) {
+    width: 100%;
+    min-height: 100svh;
+    margin: 0;
+    padding: 0;
   }
-  .landing h1 { margin: 0; }
-  .landing-logo { width: min(100%, 44rem); max-height: 55svh; object-fit: contain; }
-  :global(:root[data-theme='night']) .landing-logo { filter: invert(1); }
-  .landing p { max-width: 38rem; margin: 0; }
-  .inicio { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-md); margin-top: var(--space-sm); }
-  .inicio a { border: 1px solid var(--color-borde); border-radius: var(--radius-sm); padding: var(--space-sm) var(--space-md); text-decoration: none; }
+  :global(body:has(.landing) footer p) { margin: 0; }
+  :global(body:has(.landing) header) { color: #fff; }
+  :global(body:has(.landing) .logo-placeholder) { filter: invert(1); }
+  .landing {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 100svh;
+    padding: clamp(1.5rem, 5vw, 5rem);
+    background-image:
+      linear-gradient(180deg, rgb(0 0 0 / 18%), transparent 35%, transparent 65%, rgb(0 0 0 / 35%)),
+      url('/images/HERO_placeholder.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: #fff;
+  }
+  @media (max-width: 48rem) {
+    .landing {
+      background-image:
+        linear-gradient(180deg, rgb(0 0 0 / 18%), transparent 35%, transparent 65%, rgb(0 0 0 / 35%)),
+        url('/images/HERO_placeholder-mobile.png');
+    }
+  }
 </style>

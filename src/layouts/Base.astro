@@ -36,9 +36,6 @@ const { title, description = 'AMAMA, proyecto de branding experiencial de cenas 
         </ul>
         <details class="menu">
           <summary aria-label="Abrir menú" aria-expanded="false"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></summary>
-          <a class="menu-logo" href="/" aria-label="AMAMA, inicio">
-            <img src="/images/logo_tinta.png" alt="AMAMA" />
-          </a>
           <ul>
             <li><a href="/cena">Cena</a></li>
             <li><a href="/archivo">Archivo</a></li>
@@ -46,10 +43,6 @@ const { title, description = 'AMAMA, proyecto de branding experiencial de cenas 
             <li><a href="/estudio">Estudio</a></li>
           </ul>
         </details>
-        <button class="theme-toggle" type="button" aria-label="Cambiar a versión nocturna" title="Versión nocturna">
-          <span aria-hidden="true">◐</span>
-          <span class="theme-toggle-text">Noche</span>
-        </button>
       </nav>
     </header>
 
@@ -90,31 +83,10 @@ const { title, description = 'AMAMA, proyecto de branding experiencial de cenas 
     object-fit: contain;
     object-position: left center;
   }
-  :global(:root[data-theme='night']) .logo-placeholder { filter: invert(1); }
-  .menu-logo { display: none; }
   .menu-icon { display: grid; gap: 5px; width: 1.5rem; }
   .menu-icon span { display: block; height: 2px; width: 100%; background: currentColor; }
   main { min-height: 60vh; padding-block: calc(var(--space-md) + 3rem) var(--space-md); }
   footer { }
-  .theme-toggle {
-    position: fixed;
-    right: 1rem;
-    bottom: 1rem;
-    z-index: 200;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 2.75rem;
-    padding: 0.65rem 0.9rem;
-    border: 1px solid var(--color-borde);
-    border-radius: 999px;
-    background: var(--color-fondo);
-    color: var(--color-texto);
-    font-family: var(--font-base);
-    font-size: 0.75rem;
-    font-weight: var(--font-weight-bold);
-    cursor: pointer;
-  }
   @media (max-width: 34rem) {
     :global(body:has(.menu[open])) { overflow: hidden; }
     .desktop-menu { display: none; }
@@ -155,44 +127,26 @@ const { title, description = 'AMAMA, proyecto de branding experiencial de cenas 
     .menu[open] .menu-icon span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .menu[open] .menu-icon span:nth-child(2) { opacity: 0; }
     .menu[open] .menu-icon span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-    .menu-logo {
-      position: absolute;
-      inset-block: 0;
-      left: 0;
-      display: block;
-      width: 50%;
-      z-index: 0;
-    }
-    .menu-logo img {
-      position: absolute;
-      top: 50%;
-      left: 0;
-      width: 100dvh;
-      max-width: none;
-      height: auto;
-      transform: translate(-50%, -50%) rotate(90deg);
-    }
-    :global(:root[data-theme='night']) .menu-logo img { filter: invert(1); }
     .menu > ul {
       display: flex;
       position: absolute;
       inset-block: 0;
-      right: 0;
-      width: 50%;
+      inset-inline: 0;
+      width: 100%;
       z-index: 1;
       margin: 0;
-      padding: 5rem clamp(1.5rem, 7vw, 2.5rem) 2rem 0.75rem;
+      padding: 5rem clamp(1.5rem, 7vw, 2.5rem) 2rem;
       flex-direction: column;
       align-items: flex-end;
       justify-content: center;
-      gap: clamp(0.75rem, 2.5vh, 1.25rem);
+      gap: clamp(1.5rem, 5vh, 2.5rem);
       list-style: none;
       text-align: right;
     }
     .menu > ul li { width: 100%; text-align: right; }
     .menu > ul a {
       display: block;
-      font-size: clamp(1.1rem, 6vw, 2rem);
+      font-size: clamp(2rem, 10vw, 3.5rem);
       line-height: 1.1;
       text-decoration: underline;
       text-transform: uppercase;
@@ -213,11 +167,8 @@ const { title, description = 'AMAMA, proyecto de branding experiencial de cenas 
 </style>
 
 <script>
-  const themeToggle = document.querySelector('.theme-toggle') as HTMLButtonElement | null;
-  const themeText = themeToggle?.querySelector('.theme-toggle-text');
   const mobileMenu = document.querySelector('.menu') as HTMLDetailsElement | null;
   const menuSummary = mobileMenu?.querySelector('summary') ?? null;
-  const root = document.documentElement;
   let menuCloseTimer: number | undefined;
 
   menuSummary?.addEventListener('click', (event) => {
@@ -249,25 +200,5 @@ const { title, description = 'AMAMA, proyecto de branding experiencial de cenas 
     mobileMenu.open = true;
     menuSummary.setAttribute('aria-label', 'Cerrar menú');
     menuSummary.setAttribute('aria-expanded', 'true');
-  });
-
-  const updateThemeButton = () => {
-    const isNight = root.dataset.theme === 'night';
-    if (themeToggle) {
-      themeToggle.setAttribute('aria-label', isNight ? 'Cambiar a versión diurna' : 'Cambiar a versión nocturna');
-      themeToggle.setAttribute('title', isNight ? 'Versión diurna' : 'Versión nocturna');
-    }
-    if (themeText) themeText.textContent = isNight ? 'Día' : 'Noche';
-  };
-
-  const savedTheme = localStorage.getItem('amama-theme');
-  if (savedTheme === 'night') root.dataset.theme = 'night';
-  updateThemeButton();
-
-  themeToggle?.addEventListener('click', () => {
-    const isNight = root.dataset.theme === 'night';
-    root.dataset.theme = isNight ? 'day' : 'night';
-    localStorage.setItem('amama-theme', isNight ? 'day' : 'night');
-    updateThemeButton();
   });
 </script>
