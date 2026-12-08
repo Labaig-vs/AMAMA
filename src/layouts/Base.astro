@@ -67,7 +67,8 @@ const { title, description = 'AMAMA, proyecto de branding experiencial de cenas 
     margin-inline: auto;
     padding-block: var(--space-sm);
     background: transparent;
-    color: var(--color-texto);
+    color: #fff;
+    mix-blend-mode: difference;
   }
   footer { width: min(100% - 2rem, 90rem); margin-inline: auto; }
   nav { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: var(--space-lg); }
@@ -82,6 +83,7 @@ const { title, description = 'AMAMA, proyecto de branding experiencial de cenas 
     height: 3.5rem;
     object-fit: contain;
     object-position: left center;
+    filter: invert(1);
   }
   .menu-icon { display: grid; gap: 5px; width: 1.5rem; }
   .menu-icon span { display: block; height: 2px; width: 100%; background: currentColor; }
