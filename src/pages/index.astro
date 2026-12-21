@@ -20,18 +20,29 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <style>
+  :global(html:has(.landing)),
+  :global(body:has(.landing)) {
+    height: 100%;
+    overflow: hidden;
+  }
+
   :global(main:has(.landing)) {
     width: 100%;
-    min-height: 100svh;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
     margin: 0;
     padding: 0;
+    overflow: hidden;
   }
   :global(body:has(.landing) footer p) { margin: 0; }
   .landing {
     position: relative;
     display: flex;
     align-items: flex-end;
-    min-height: 100svh;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
     padding: clamp(1.5rem, 5vw, 5rem);
     overflow: hidden;
     background: #000;

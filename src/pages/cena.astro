@@ -15,7 +15,7 @@ import Base from '../layouts/Base.astro';
       <p class="separador" aria-hidden="true">-------------------</p>
       <p>Come como en<br />casa de tu abuela.</p>
       <p class="separador" aria-hidden="true">--------------------</p>
-      <a href="https://www.instagram.com/ardelabaig/" target="_blank" rel="noopener noreferrer">
+      <a href="https://www.instagram.com/labaaig/?hl=es" target="_blank" rel="noopener noreferrer">
         Coge turno por MD.
       </a>
     </div>
@@ -23,11 +23,20 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <style>
+  :global(html:has(.hero-cena)),
+  :global(body:has(.hero-cena)) {
+    height: 100%;
+    overflow: hidden;
+  }
+
   :global(main:has(.hero-cena)) {
     width: 100%;
-    min-height: 100svh;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
     margin: 0;
     padding: 0;
+    overflow: hidden;
   }
 
   :global(body:has(.hero-cena) footer p) { margin: 0; }
@@ -36,7 +45,10 @@ import Base from '../layouts/Base.astro';
     position: relative;
     display: grid;
     place-items: center;
-    min-height: 100svh;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
     background: #000;
     color: #fff;
   }
