@@ -8,7 +8,7 @@ const fechaPie = (value: Date) => {
   return `${day}.${month}.${year.slice(-2)}`;
 };
 
-const placeholders = Array.from({ length: 12 }, (_, index) => ({ id: index + 1 }));
+const placeholders = Array.from({ length: 6 }, (_, index) => ({ id: index + 1 }));
 ---
 
 <Base title="Archivo">
@@ -52,7 +52,7 @@ const placeholders = Array.from({ length: 12 }, (_, index) => ({ id: index + 1 }
     padding-inline: 1rem;
   }
   .archivo-descripcion {
-    top: 6.5rem;
+    top: 7.5rem;
     left: 1rem;
     right: 1rem;
     z-index: 90;
@@ -60,7 +60,7 @@ const placeholders = Array.from({ length: 12 }, (_, index) => ({ id: index + 1 }
     margin: 0;
     background: transparent;
     color: var(--color-texto);
-    font-size: 1rem;
+    font-size: clamp(1rem, 1.25vw, 1.25rem);
     font-weight: var(--font-weight-bold);
     line-height: 1.25;
   }
@@ -93,7 +93,7 @@ const placeholders = Array.from({ length: 12 }, (_, index) => ({ id: index + 1 }
   @media (min-width: 34.001rem) {
     .archivo-descripcion {
       position: fixed;
-      top: 6.5rem;
+      top: 7.5rem;
       left: 1rem;
       right: 1rem;
       z-index: 90;
@@ -114,7 +114,7 @@ const placeholders = Array.from({ length: 12 }, (_, index) => ({ id: index + 1 }
       z-index: auto;
       width: 100%;
       max-width: none;
-      margin: 0;
+      margin: 3rem 0 0;
       background: transparent;
       pointer-events: auto;
     }

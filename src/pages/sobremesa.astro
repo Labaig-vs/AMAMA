@@ -30,6 +30,7 @@ import Base from '../layouts/Base.astro';
   :global(main:has(.sobremesa)) {
     width: 100%;
     margin-inline: 0;
+    padding-top: calc(var(--space-md) + 6rem);
     padding-bottom: 0;
   }
   :global(body:has(.sobremesa) footer p) { margin: 0; }
@@ -38,7 +39,7 @@ import Base from '../layouts/Base.astro';
     grid-template-columns: minmax(0, 1fr) 25vw;
     grid-template-rows: minmax(0, 1fr);
     gap: var(--space-lg);
-    height: calc(100svh - var(--space-md) - 3rem);
+    height: calc(100svh - var(--space-md) - 6rem);
   }
   .fanzine {
     min-width: 0;
@@ -57,6 +58,7 @@ import Base from '../layouts/Base.astro';
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    font-size: clamp(1rem, 1.25vw, 1.25rem);
     padding-block: var(--space-md);
     padding-inline-end: var(--space-md);
   }
@@ -86,7 +88,7 @@ import Base from '../layouts/Base.astro';
       grid-template-rows: minmax(50svh, 1fr) auto;
       gap: var(--space-md);
       height: auto;
-      min-height: calc(100svh - var(--space-md) - 3rem);
+      min-height: calc(100svh - var(--space-md) - 6rem);
     }
     .fanzine { height: 50svh; }
     .pieza {

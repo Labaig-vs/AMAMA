@@ -3,7 +3,20 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base title="Inicio">
-  <section class="landing" aria-label="AMAMA"></section>
+  <section class="landing" aria-label="AMAMA">
+    <picture class="landing__slide landing__slide--first" aria-hidden="true">
+      <source media="(max-width: 48rem)" srcset="/images/HERO_placeholder-mobile.png" />
+      <img src="/images/HERO_placeholder.png" alt="" />
+    </picture>
+    <picture class="landing__slide landing__slide--second" aria-hidden="true">
+      <source media="(max-width: 48rem)" srcset="/images/HERO_placeholder-mobile1.png" />
+      <img src="/images/HERO_placeholder1.png" alt="" />
+    </picture>
+    <picture class="landing__slide landing__slide--third" aria-hidden="true">
+      <source media="(max-width: 48rem)" srcset="/images/HERO_placeholder-mobile2.png" />
+      <img src="/images/HERO_placeholder2.png" alt="" />
+    </picture>
+  </section>
 </Base>
 
 <style>
@@ -20,19 +33,58 @@ import Base from '../layouts/Base.astro';
     align-items: flex-end;
     min-height: 100svh;
     padding: clamp(1.5rem, 5vw, 5rem);
-    background-image:
-      linear-gradient(180deg, rgb(0 0 0 / 18%), transparent 35%, transparent 65%, rgb(0 0 0 / 35%)),
-      url('/images/HERO_placeholder.png');
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
+    overflow: hidden;
+    background: #000;
     color: #fff;
   }
-  @media (max-width: 48rem) {
-    .landing {
-      background-image:
-        linear-gradient(180deg, rgb(0 0 0 / 18%), transparent 35%, transparent 65%, rgb(0 0 0 / 35%)),
-        url('/images/HERO_placeholder-mobile.png');
-    }
+
+  .landing__slide {
+    position: absolute;
+    inset: 0;
+    display: block;
+    opacity: 0;
+  }
+
+  .landing__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .landing__slide--first {
+    animation: landing-first 9s ease-in-out infinite both;
+  }
+
+  .landing__slide--second {
+    animation: landing-second 9s ease-in-out infinite both;
+  }
+
+  .landing__slide--third {
+    animation: landing-third 9s ease-in-out infinite both;
+  }
+
+  @keyframes landing-first {
+    0%, 11.11%, 100% { opacity: 1; }
+    33.33%, 77.78% { opacity: 0; }
+  }
+
+  @keyframes landing-second {
+    0%, 11.11%, 66.67%, 100% { opacity: 0; }
+    33.33%, 44.44% { opacity: 1; }
+  }
+
+  @keyframes landing-third {
+    0%, 44.44%, 100% { opacity: 0; }
+    66.67%, 77.78% { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .landing__slide--first,
+    .landing__slide--second,
+    .landing__slide--third { animation: none; }
+    .landing__slide--first { opacity: 1; }
+    .landing__slide--second,
+    .landing__slide--third { opacity: 0; }
   }
 </style>
